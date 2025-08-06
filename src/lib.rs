@@ -57,11 +57,11 @@
 //! ```
 
 use bevy_app::{App, First, Plugin};
-use bevy_ecs::event::Event;
 use bevy_ecs::{
-    event::EventWriter,
+    event::{EventWriter, Event},
+    resource::Resource,
     schedule::*,
-    system::{Res, ResMut, Resource},
+    system::{Res, ResMut},
 };
 use bevy_utils::syncunsafecell::SyncUnsafeCell;
 use std::{
@@ -290,6 +290,6 @@ fn run_steam_callbacks(
     // the client. This cannot alias.
     let pending = unsafe { &mut *events.pending.get() };
     if !pending.is_empty() {
-        output.send_batch(pending.drain(0..));
+        output.write_batch(pending.drain(0..));
     }
 }
